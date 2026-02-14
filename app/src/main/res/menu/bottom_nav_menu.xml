@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="Home" />
+    <item
+        android:id="@+id/historyFragment"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="History" />
+    <item
+        android:id="@+id/budgetsFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Budgets" />
+    <item
+        android:id="@+id/walletsFragment"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Wallets" />
+    <item
+        android:id="@+id/moreFragment"
+        android:icon="@android:drawable/ic_menu_more"
+        android:title="More" />
+</menu>

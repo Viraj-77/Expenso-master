@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Auth Flow -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="dev.spikeysanju.expensetracker.view.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_signupFragment"
+            app:destination="@id/signupFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="dev.spikeysanju.expensetracker.view.auth.SignupFragment"
+        android:label="Sign Up"
+        tools:layout="@layout/fragment_signup">
+        <action
+            android:id="@+id/action_signupFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_signupFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/signupFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Main App Flow -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="dev.spikeysanju.expensetracker.view.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_homeFragment_to_addTransactionFragment"
+            app:destination="@id/addTransactionFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_aboutFragment"
+            app:destination="@id/aboutFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_analyticsFragment"
+            app:destination="@id/analyticsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_scanBillFragment"
+            app:destination="@id/scanBillFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="dev.spikeysanju.expensetracker.view.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboardFragment_to_addTransactionFragment"
+            app:destination="@id/addTransactionFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_transactionDetailsFragment"
+            app:destination="@id/transactionDetailsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_aboutFragment"
+            app:destination="@id/aboutFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_analyticsFragment"
+            app:destination="@id/analyticsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_scanBillFragment"
+            app:destination="@id/scanBillFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="dev.spikeysanju.expensetracker.view.history.HistoryFragment"
+        android:label="History"
+        tools:layout="@layout/fragment_history">
+        <action
+            android:id="@+id/action_historyFragment_to_transactionDetailsFragment"
+            app:destination="@id/transactionDetailsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addTransactionFragment"
+        android:name="dev.spikeysanju.expensetracker.view.add.AddTransactionFragment"
+        android:label="Add Transaction"
+        tools:layout="@layout/fragment_add_transaction" />
+
+    <fragment
+        android:id="@+id/transactionDetailsFragment"
+        android:name="dev.spikeysanju.expensetracker.view.details.TransactionDetailsFragment"
+        android:label="Details"
+        tools:layout="@layout/fragment_transaction_details">
+        <argument
+            android:name="transaction"
+            app:argType="dev.spikeysanju.expensetracker.model.Transaction" />
+        <action
+            android:id="@+id/action_transactionDetailsFragment_to_editTransactionFragment"
+            app:destination="@id/editTransactionFragment" />
+        <action
+            android:id="@+id/action_transactionDetailsFragment_to_errorDialog"
+            app:destination="@id/errorDialog" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editTransactionFragment"
+        android:name="dev.spikeysanju.expensetracker.view.edit.EditTransactionFragment"
+        android:label="Edit Transaction"
+        tools:layout="@layout/fragment_edit_transaction">
+        <argument
+            android:name="transaction"
+            app:argType="dev.spikeysanju.expensetracker.model.Transaction" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="dev.spikeysanju.expensetracker.view.about.AboutFragment"
+        android:label="About"
+        tools:layout="@layout/fragment_about" />
+
+    <fragment
+        android:id="@+id/analyticsFragment"
+        android:name="dev.spikeysanju.expensetracker.view.analytics.AnalyticsFragment"
+        android:label="Analytics"
+        tools:layout="@layout/fragment_analytics" />
+
+    <fragment
+        android:id="@+id/scanBillFragment"
+        android:name="dev.spikeysanju.expensetracker.view.scan.ScanBillFragment"
+        android:label="Scan Bill"
+        tools:layout="@layout/fragment_scan_bill" />
+
+    <dialog
+        android:id="@+id/errorDialog"
+        android:name="dev.spikeysanju.expensetracker.view.dialog.ErrorDialog"
+        android:label="Error"
+        tools:layout="@layout/fragment_error_dialog">
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="message"
+            app:argType="string" />
+    </dialog>
+
+
+    <fragment
+        android:id="@+id/budgetsFragment"
+        android:name="dev.spikeysanju.expensetracker.view.budgets.BudgetsFragment"
+        android:label="Budgets"
+        tools:layout="@layout/fragment_budgets" />
+
+    <fragment
+        android:id="@+id/walletsFragment"
+        android:name="dev.spikeysanju.expensetracker.view.wallets.WalletsFragment"
+        android:label="Wallets"
+        tools:layout="@layout/fragment_wallets" />
+
+    <fragment
+        android:id="@+id/billsFragment"
+        android:name="dev.spikeysanju.expensetracker.view.bills.BillsFragment"
+        android:label="Bills"
+        tools:layout="@layout/fragment_bills" />
+
+    <fragment
+        android:id="@+id/recurringFragment"
+        android:name="dev.spikeysanju.expensetracker.view.recurring.RecurringFragment"
+        android:label="Recurring"
+        tools:layout="@layout/fragment_recurring" />
+
+    <fragment
+        android:id="@+id/searchFragment"
+        android:name="dev.spikeysanju.expensetracker.view.search.SearchFragment"
+        android:label="Search"
+        tools:layout="@layout/fragment_search" />
+
+    <fragment
+        android:id="@+id/backupFragment"
+        android:name="dev.spikeysanju.expensetracker.view.backup.BackupFragment"
+        android:label="Backup"
+        tools:layout="@layout/fragment_backup" />
+
+    <fragment
+        android:id="@+id/moreFragment"
+        android:name="dev.spikeysanju.expensetracker.view.more.MoreFragment"
+        android:label="More"
+        tools:layout="@layout/fragment_more" />
+
+</navigation>

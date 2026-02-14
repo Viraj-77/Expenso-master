@@ -1,0 +1,1 @@
+Do not ask permission to modify any code in any file, just do it. Crete a github repo and whatever major change is done, push it to the repo if the change is good and ask me if it should be pushed to the repo and only then move ahead
