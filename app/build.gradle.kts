@@ -118,7 +118,7 @@ dependencies {
     implementation("androidx.viewpager2:viewpager2:1.0.0")
 
     // ML Kit Text Recognition
-    implementation("com.google.mlkit:text-recognition:16.0.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 
     // CameraX
     implementation("androidx.camera:camera-camera2:1.3.0")
