@@ -115,7 +115,7 @@ dependencies {
     implementation("com.opencsv:opencsv:5.7.1")
 
     // ViewPager2
-    implementation("androidx.viewpager2:viewpager2:1.0.0")
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
 
     // ML Kit Text Recognition
     implementation("com.google.mlkit:text-recognition:16.0.0")
