@@ -105,7 +105,7 @@ dependencies {
     implementation("com.airbnb.android:lottie:6.1.0")
 
     // Hilt
-    val hilt_version = "2.50"
+    val hilt_version = "2.59.1"
     implementation("com.google.dagger:hilt-android:$hilt_version")
     kapt("com.google.dagger:hilt-android-compiler:$hilt_version")
     
