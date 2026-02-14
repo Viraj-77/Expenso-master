@@ -112,7 +112,7 @@ dependencies {
     implementation("androidx.hilt:hilt-navigation-fragment:1.0.0")
 
     // OpenCsv
-    implementation("com.opencsv:opencsv:5.7.1")
+    implementation("com.opencsv:opencsv:5.12.0")
 
     // ViewPager2
     implementation("androidx.viewpager2:viewpager2:1.0.0")
